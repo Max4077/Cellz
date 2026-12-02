@@ -1,6 +1,7 @@
 using JetBrains.Annotations;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 
@@ -10,6 +11,9 @@ public class GameManager : MonoBehaviour
 
     private int currentHealth;
     [SerializeField] private int maxHealth;
+
+    public bool infoMode;
+    public GameObject chemoTowerText;
 
     #region Debug
     public CellSpawner spawner;
@@ -38,6 +42,9 @@ public class GameManager : MonoBehaviour
     {
         uiManager = GetComponent<UIManager>();
         currentHealth = maxHealth;
+
+        infoMode = false;
+        chemoTowerText.SetActive(false);
     }
 
     public void ChangeHealth(int amount)
@@ -55,5 +62,18 @@ public class GameManager : MonoBehaviour
         EditorApplication.isPlaying = false;
 #endif
         Application.Quit();
+    }
+
+    public void ToggleInfoMode()
+    {
+        infoMode = !infoMode;
+    }
+    public void DisplayInfoText(string targetName)
+    {
+        if (targetName.Contains("Chemo Tower"))
+        {
+            chemoTowerText.SetActive(true);
+            infoMode = false;
+        }
     }
 }

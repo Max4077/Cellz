@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ChemoTower : MonoBehaviour
+public class ChemoTower : InfoObject
 {
     [SerializeField] private float range = 5f;
     [SerializeField] private float fireRate = 1f;
@@ -44,5 +44,4 @@ public class ChemoTower : MonoBehaviour
         Gizmos.color = Color.green;
         Gizmos.DrawWireSphere(transform.position, range);
     }
-    
 }
