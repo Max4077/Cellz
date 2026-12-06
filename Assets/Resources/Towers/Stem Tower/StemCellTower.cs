@@ -47,6 +47,7 @@ public class StemCellTower : MonoBehaviour
                 GameObject HealthyCell = Instantiate(StemHealthCell, transform.position, Quaternion.identity);
                 CellChamber--;
                 Timer = 1.5f;
+                
             }
 
     }
@@ -66,7 +67,6 @@ public class StemCellTower : MonoBehaviour
             if (CellChamber != 3 && Timer < 0)
             {
                 Destroy(other.gameObject);
-                Destroy(gameObject);
                 CellChamber++;
                 Timer = 1.5f;
             }
