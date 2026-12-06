@@ -5,15 +5,27 @@ using UnityEngine;
 
 public class InfoObject : MonoBehaviour
 {
-    public GameManager gameManager;
+    public GameObject infoTextObject;
+    public string hoverText;
 
-    private void Awake()
+    private void OnMouseOver()
     {
-        gameManager = GameObject.Find("Canvas").GetComponent<GameManager>();
+        if (GameManager.instance.infoMode)
+        {
+            GameManager.instance.hoveredObjectText.text = hoverText;
+            GameManager.instance.hoveredObjectText.gameObject.SetActive(true);
+        }
     }
-
+    private void OnMouseExit()
+    {
+        GameManager.instance.hoveredObjectText.gameObject.SetActive(false);
+    }
     private void OnMouseDown()
     {
-        if (gameManager.infoMode) gameManager.DisplayInfoText(gameObject.name);
+        if (GameManager.instance.infoMode)
+        {
+            GameManager.instance.ToggleInfoMode();
+            infoTextObject.SetActive(true);
+        }
     }
 }

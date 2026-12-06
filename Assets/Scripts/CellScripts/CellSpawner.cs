@@ -23,6 +23,11 @@ public class CellSpawner : MonoBehaviour
 
     private IEnumerator spawnCells;
 
+    public GameObject healthyCellTextObject;
+    public GameObject cancerACellTextObject;
+    public GameObject cancerBCellTextObject;
+    public GameObject cancerCCellTextObject;
+
     private void Awake()
     {
         if (onlyCancerCells) cancerAmount = 2;
@@ -48,17 +53,22 @@ public class CellSpawner : MonoBehaviour
 
         if(random == 1)
         {
-            int cellType = Random .Range(0, 3);
+            int cellType = Random.Range(0, 3);
             switch (cellType)
             {
                 case 0:
                     cell = (GameObject)Instantiate(Resources.Load("Cells/CancerCellA"));
+                    cell.GetComponent<CellBase>().infoTextObject = cancerACellTextObject;
                     break;
                 case 1:
                     cell = (GameObject)Instantiate(Resources.Load("Cells/CancerCellB"));
+
+                    cell.GetComponent<CellBase>().infoTextObject = cancerBCellTextObject;
                     break;
                 case 2:
                     cell = (GameObject)Instantiate(Resources.Load("Cells/CancerCellC"));
+
+                    cell.GetComponent<CellBase>().infoTextObject = cancerCCellTextObject;
                     break;
             }
             cell.GetComponent<CancerCell>().cellType = cellType;
@@ -66,6 +76,8 @@ public class CellSpawner : MonoBehaviour
         else
         {
             cell = (GameObject)Instantiate(Resources.Load("Cells/HealthyCell"));
+            cell.GetComponent<CellBase>().infoTextObject = healthyCellTextObject;
+
         }
 
         cell.GetComponent<CinemachineDollyCart>().m_Path = path;

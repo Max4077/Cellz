@@ -148,6 +148,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8cf30ddf3775c7448bd5062dc15dd636, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  infoTextObject: {fileID: 0}
+  hoverText: Cancer Cell B
   healthChangeAmount: -3
   cellType: 0
 --- !u!114 &7095317536299881783
