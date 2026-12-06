@@ -4,7 +4,7 @@ using UnityEngine;
 using Cinemachine;
 using Unity.VisualScripting;
 
-public class ImmunoTower : MonoBehaviour
+public class ImmunoTower : InfoObject
 {
     [SerializeField] private float fireRate = 1f;
     [SerializeField] private float projectileSpeed = 30f;

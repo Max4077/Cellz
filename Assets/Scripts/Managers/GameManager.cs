@@ -1,15 +1,22 @@
 using JetBrains.Annotations;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
+    public static GameManager instance { get; private set; }
+    
     private UIManager uiManager;
 
     private int currentHealth;
     [SerializeField] private int maxHealth;
+
+    public bool infoMode;
+    public TextMeshProUGUI hoveredObjectText;
 
     #region Debug
     public CellSpawner spawner;
@@ -36,8 +43,12 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
+        instance = this;
+        
         uiManager = GetComponent<UIManager>();
         currentHealth = maxHealth;
+
+        infoMode = false;
     }
 
     public void ChangeHealth(int amount)
@@ -55,5 +66,10 @@ public class GameManager : MonoBehaviour
         EditorApplication.isPlaying = false;
 #endif
         Application.Quit();
+    }
+
+    public void ToggleInfoMode()
+    {
+        infoMode = !infoMode;
     }
 }
