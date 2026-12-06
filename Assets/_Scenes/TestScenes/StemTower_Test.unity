@@ -316,6 +316,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -4436063729136440645, guid: 9a7c4fb1d1084e146b005e6165629c8b, type: 3}
+      propertyPath: Filled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2678484199967930220, guid: 9a7c4fb1d1084e146b005e6165629c8b, type: 3}
       propertyPath: m_LocalScale.y
       value: 0.5
@@ -363,6 +367,10 @@ PrefabInstance:
     - target: {fileID: 3698545805537803759, guid: 9a7c4fb1d1084e146b005e6165629c8b, type: 3}
       propertyPath: m_Name
       value: Stem_Tower
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185055824685597846, guid: 9a7c4fb1d1084e146b005e6165629c8b, type: 3}
+      propertyPath: m_Radius
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

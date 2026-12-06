@@ -6,12 +6,14 @@ public class StemCellTower : MonoBehaviour
 {
     [SerializeField] private int CellChamber;
     [SerializeField] private float Timer;
+    [SerializeField] private float SpawnTimer;
     [SerializeField] private bool Filled;
     [SerializeField] private GameObject StemHealthCell;
 
     // Start is called before the first frame update
     void Start()
     {
+        SpawnTimer = 1.5f;
         Timer = 1.5f;
         CellChamber = 0;
         Filled = false;
@@ -37,16 +39,16 @@ public class StemCellTower : MonoBehaviour
     void CreateHealthlyCells()
     {
 
-            if (Timer > 0)
+            if (SpawnTimer > 0)
             {
-                Timer -= Time.deltaTime;
+                SpawnTimer -= Time.deltaTime;
             }
 
-            if (Timer < 0)
+            if (SpawnTimer < 0)
             {
                 GameObject HealthyCell = Instantiate(StemHealthCell, transform.position, Quaternion.identity);
                 CellChamber--;
-                Timer = 1.5f;
+                SpawnTimer = 1.5f;
                 
             }
 
@@ -54,9 +56,9 @@ public class StemCellTower : MonoBehaviour
 
     //destroys cancer cells and fills the tower
 
-    void OnTriggerEnter(Collider other)
+    private void OnCollisionEnter(Collision collision)
     {
-        if (other.gameObject.CompareTag("CancerCell"))
+        if (collision.gameObject.CompareTag("CancerCell"))
         {
 
             if (Timer > 0)
@@ -66,17 +68,18 @@ public class StemCellTower : MonoBehaviour
 
             if (CellChamber != 3 && Timer < 0)
             {
-                Destroy(other.gameObject);
+                Destroy(collision.gameObject);
                 CellChamber++;
                 Timer = 1.5f;
             }
 
-            if(CellChamber == 3)
+            if (CellChamber == 3)
             {
                 Filled = true;
             }
 
         }
     }
+ 
 
 }
