@@ -36,16 +36,43 @@ public class Projectile : MonoBehaviour
     {
         if (other.gameObject.CompareTag("CancerCellA"))
         {
+            try
+            {
+                CellBase cb = other.GetComponent<CellBase>();
+                cb.Die();
+            }
+            catch
+            {
+                Debug.Log("Death Error on Cell");
+            }
             Destroy(other.gameObject);
             Destroy(gameObject);
         }
         if (other.gameObject.CompareTag("CancerCellB"))
         {
+            try
+            {
+                CellBase cb = other.GetComponent<CellBase>();
+                cb.Die();
+            }
+            catch
+            {
+                Debug.Log("Death Error on Cell");
+            }
             Destroy(other.gameObject);
             Destroy(gameObject);
         }
         if (other.gameObject.CompareTag("CancerCellC"))
         {
+            try
+            {
+                CellBase cb = other.GetComponent<CellBase>();
+                cb.Die();
+            }
+            catch
+            {
+                Debug.Log("Death Error on Cell");
+            }
             Destroy(other.gameObject);
             Destroy(gameObject);
         }

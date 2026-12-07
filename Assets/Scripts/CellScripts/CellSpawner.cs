@@ -1,10 +1,15 @@
 using Cinemachine;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq.Expressions;
+using System.Runtime;
+using System.Runtime.Serialization;
 using UnityEngine;
 
 public class CellSpawner : MonoBehaviour
 {
+
+    [SerializeField] RoundManager rm;
     /// <summary>
     /// the cell prefab to spawn
     /// </summary>
@@ -12,25 +17,19 @@ public class CellSpawner : MonoBehaviour
     [SerializeField] private CinemachineSmoothPath path;
     [SerializeField] private GameManager gameManager;
 
-    public int spawnAmount = 10;
+    public int currentRoundSpawnAmount;
     public float spawnDelay = 1;
 
     /// <summary>
     /// Check this to spawn only cancer cells for debugging
     /// </summary>
     public bool onlyCancerCells = false;
-    private int cancerAmount = 5;
 
     private IEnumerator spawnCells;
 
-    public GameObject healthyCellTextObject;
-    public GameObject cancerACellTextObject;
-    public GameObject cancerBCellTextObject;
-    public GameObject cancerCCellTextObject;
-
     private void Awake()
     {
-        if (onlyCancerCells) cancerAmount = 2;
+
     }
 
     void Start()
@@ -39,9 +38,9 @@ public class CellSpawner : MonoBehaviour
         //StartCoroutine(spawnCells);
     }
 
-    public IEnumerator SpawnCells(int amount, float delay)
+    public IEnumerator SpawnCells(float delay)
     {
-        for(int i = 0; i < amount; i++)
+        while (currentRoundSpawnAmount > 0)
         {
             SpawnRandomCell();
             yield return new WaitForSeconds(delay);
@@ -49,51 +48,36 @@ public class CellSpawner : MonoBehaviour
     }
     public void SpawnRandomCell()
     {
-        int random = Random.Range(1, cancerAmount);
+        int random = Random.Range(0, 4);
+        GameObject cell;
 
-        if(random == 1)
+        switch (random)
         {
-            int cellType = Random.Range(0, 3);
-            switch (cellType)
-            {
-                case 0:
-                    cell = (GameObject)Instantiate(Resources.Load("Cells/CancerCellA"));
-                    cell.GetComponent<CellBase>().infoTextObject = cancerACellTextObject;
-                    break;
-                case 1:
-                    cell = (GameObject)Instantiate(Resources.Load("Cells/CancerCellB"));
-
-                    cell.GetComponent<CellBase>().infoTextObject = cancerBCellTextObject;
-                    break;
-                case 2:
-                    cell = (GameObject)Instantiate(Resources.Load("Cells/CancerCellC"));
-
-                    cell.GetComponent<CellBase>().infoTextObject = cancerCCellTextObject;
-                    break;
-            }
-            cell.GetComponent<CancerCell>().cellType = cellType;
+            case 0:
+                cell = (GameObject)Instantiate(Resources.Load("Cells/CancerCellA"));
+                break;
+            case 1:
+                cell = (GameObject)Instantiate(Resources.Load("Cells/CancerCellB"));
+                break;
+            case 2:
+                cell = (GameObject)Instantiate(Resources.Load("Cells/CancerCellC"));
+                break;
+            default:
+                cell = (GameObject)Instantiate(Resources.Load("Cells/HealthyCell"));
+                break;
         }
-        else
-        {
-            cell = (GameObject)Instantiate(Resources.Load("Cells/HealthyCell"));
-            cell.GetComponent<CellBase>().infoTextObject = healthyCellTextObject;
-
-        }
-
+        CellBase cb = cell.GetComponent<CellBase>();
+        cb.SetRoundManager(rm);
         cell.GetComponent<CinemachineDollyCart>().m_Path = path;
         cell.GetComponent<CellBase>().SetGameManager(gameManager);
+
+        rm.EnemySpawn();
+        currentRoundSpawnAmount--;
     }
 
-    public void SpawnMixedCells()
+    public void SetSpawnEnemyAmount(int amount)
     {
-        cancerAmount = 5;
-        spawnCells = SpawnCells(spawnAmount, spawnDelay);
-        StartCoroutine(spawnCells);
-    }
-    public void SpawnCancerCells()
-    {
-        cancerAmount = 2;
-        spawnCells = SpawnCells(spawnAmount, spawnDelay);
-        StartCoroutine(spawnCells);
+        currentRoundSpawnAmount = amount;
+        StartCoroutine(SpawnCells(1f));
     }
 }

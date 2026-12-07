@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class ChemoTower : InfoObject
@@ -33,6 +34,15 @@ public class ChemoTower : InfoObject
             foreach (Collider hit in hits)
             {
                 Destroy(hit.gameObject);
+                try
+                {
+                    CellBase cb = hit.GetComponent<CellBase>();
+                    cb.Die();
+                }
+                catch
+                {
+                    Debug.Log("Death Error on Cell");
+                }
             }
             timeTillFire = fireRate;
         }

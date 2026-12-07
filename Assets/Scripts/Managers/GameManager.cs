@@ -23,14 +23,7 @@ public class GameManager : MonoBehaviour
     public GameObject chemoTower;
     public GameObject immunoTower;
 
-    public void SpawnMixedCells()
-    {
-        spawner.SpawnMixedCells();
-    }
-    public void SpawnCancerCells()
-    {
-        spawner.SpawnCancerCells();
-    }
+
     public void ToggleChemoTower()
     {
         chemoTower.SetActive(!chemoTower.activeSelf);
