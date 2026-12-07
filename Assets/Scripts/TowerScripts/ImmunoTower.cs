@@ -98,6 +98,16 @@ public class ImmunoTower : InfoObject
     {
         ChangeTargetType("CancerCellC");
     }
+    protected override void OnMouseDown()
+    {
+        if (GameManager.instance.infoMode)
+        {
+            GameManager.instance.ToggleInfoMode();
+            infoTextObject.SetActive(true);
+
+            if (gameObject.name.Contains("Immuno")) GameManager.instance.currentSelectedImmunoTower = this;
+        }
+    }
     #endregion 
 }
 

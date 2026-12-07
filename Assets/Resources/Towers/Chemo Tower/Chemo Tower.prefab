@@ -123,8 +123,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   infoTextObject: {fileID: 0}
   hoverText: Chemotherapy Tower
-  range: 5
-  fireRate: 1
+  range: 3
+  fireRate: 3
   layer:
     serializedVersion: 2
     m_Bits: 64

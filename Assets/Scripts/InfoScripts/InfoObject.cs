@@ -21,7 +21,7 @@ public class InfoObject : MonoBehaviour
     {
         GameManager.instance.hoveredObjectText.gameObject.SetActive(false);
     }
-    private void OnMouseDown()
+    protected virtual void OnMouseDown()
     {
         if (GameManager.instance.infoMode)
         {
