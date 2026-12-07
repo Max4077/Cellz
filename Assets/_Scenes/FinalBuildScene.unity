@@ -2379,6 +2379,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c593e629a0e410448b36894fbf5bc704, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cancerInfoA: {fileID: 1094980730}
+  cancerInfoB: {fileID: 1492169438}
+  cancerInfoC: {fileID: 1931160553}
+  healthyInfo: {fileID: 1413119100}
   rm: {fileID: 1475967228}
   path: {fileID: 1105004465}
   gameManager: {fileID: 2022776246}

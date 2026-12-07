@@ -8,7 +8,12 @@ using UnityEngine;
 
 public class CellSpawner : MonoBehaviour
 {
+    public GameObject cancerInfoA;
+    public GameObject cancerInfoB;
+    public GameObject cancerInfoC;
+    public GameObject healthyInfo;
 
+    [Header("Other Stuff")]
     [SerializeField] RoundManager rm;
     /// <summary>
     /// the cell prefab to spawn
@@ -55,15 +60,19 @@ public class CellSpawner : MonoBehaviour
         {
             case 0:
                 cell = (GameObject)Instantiate(Resources.Load("Cells/CancerCellA"), transform.position, transform.rotation);
+                cell.GetComponent<InfoObject>().infoTextObject = cancerInfoA;
                 break;
             case 1:
                 cell = (GameObject)Instantiate(Resources.Load("Cells/CancerCellB"), transform.position, transform.rotation);
+                cell.GetComponent<InfoObject>().infoTextObject = cancerInfoB;
                 break;
             case 2:
                 cell = (GameObject)Instantiate(Resources.Load("Cells/CancerCellC"), transform.position, transform.rotation);
+                cell.GetComponent<InfoObject>().infoTextObject = cancerInfoC;
                 break;
             default:
                 cell = (GameObject)Instantiate(Resources.Load("Cells/HealthyCell"), transform.position, transform.rotation);
+                cell.GetComponent<InfoObject>().infoTextObject = healthyInfo;
                 break;
         }
         CellBase cb = cell.GetComponent<CellBase>();
