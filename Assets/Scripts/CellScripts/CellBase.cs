@@ -31,4 +31,8 @@ public class CellBase : InfoObject
     {
         rm.EnemyDead();
     }
+    public void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.name.Contains("End")) Die();
+    }
 }
