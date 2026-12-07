@@ -54,16 +54,16 @@ public class CellSpawner : MonoBehaviour
         switch (random)
         {
             case 0:
-                cell = (GameObject)Instantiate(Resources.Load("Cells/CancerCellA"));
+                cell = (GameObject)Instantiate(Resources.Load("Cells/CancerCellA"), transform.position, transform.rotation);
                 break;
             case 1:
-                cell = (GameObject)Instantiate(Resources.Load("Cells/CancerCellB"));
+                cell = (GameObject)Instantiate(Resources.Load("Cells/CancerCellB"), transform.position, transform.rotation);
                 break;
             case 2:
-                cell = (GameObject)Instantiate(Resources.Load("Cells/CancerCellC"));
+                cell = (GameObject)Instantiate(Resources.Load("Cells/CancerCellC"), transform.position, transform.rotation);
                 break;
             default:
-                cell = (GameObject)Instantiate(Resources.Load("Cells/HealthyCell"));
+                cell = (GameObject)Instantiate(Resources.Load("Cells/HealthyCell"), transform.position, transform.rotation);
                 break;
         }
         CellBase cb = cell.GetComponent<CellBase>();
