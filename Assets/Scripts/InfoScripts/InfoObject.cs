@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class InfoObject : MonoBehaviour
 {
+    [Header("Info Text Attributes")]
     public GameObject infoTextObject;
     public string hoverText;
 
