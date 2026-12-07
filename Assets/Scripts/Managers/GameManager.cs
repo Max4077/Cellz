@@ -18,6 +18,8 @@ public class GameManager : MonoBehaviour
     public bool infoMode;
     public TextMeshProUGUI hoveredObjectText;
 
+    public ImmunoTower currentSelectedImmunoTower;
+
     #region Debug
     public CellSpawner spawner;
     public GameObject chemoTower;
@@ -64,5 +66,10 @@ public class GameManager : MonoBehaviour
     public void ToggleInfoMode()
     {
         infoMode = !infoMode;
+    }
+
+    public void SetImmunoTarget(string cellType)
+    {
+        if(currentSelectedImmunoTower != null) currentSelectedImmunoTower.ChangeTargetType(cellType);
     }
 }

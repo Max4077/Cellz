@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class InfoObject : MonoBehaviour
 {
+    [Header("Info Text Attributes")]
     public GameObject infoTextObject;
     public string hoverText;
 
@@ -20,7 +21,7 @@ public class InfoObject : MonoBehaviour
     {
         GameManager.instance.hoveredObjectText.gameObject.SetActive(false);
     }
-    private void OnMouseDown()
+    protected virtual void OnMouseDown()
     {
         if (GameManager.instance.infoMode)
         {
