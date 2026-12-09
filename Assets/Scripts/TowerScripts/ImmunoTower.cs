@@ -102,7 +102,7 @@ public class ImmunoTower : InfoObject
     {
         if (GameManager.instance.infoMode)
         {
-            GameManager.instance.ToggleInfoMode();
+            //GameManager.instance.ToggleInfoMode();
             infoTextObject.SetActive(true);
 
             if (gameObject.name.Contains("Immuno")) GameManager.instance.currentSelectedImmunoTower = this;
