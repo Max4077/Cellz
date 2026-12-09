@@ -1,20 +1,23 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class StemCellTower : MonoBehaviour
 {
     [SerializeField] private int CellChamber;
-    [SerializeField] private float Timer;
-    [SerializeField] private float SpawnTimer;
+    [SerializeField] private float Timer = 1.5f;
+    [SerializeField] private float SpawnTimer = 1.5f;
     [SerializeField] private bool Filled;
     [SerializeField] private GameObject StemHealthCell;
+    [SerializeField] private float range = 3f;
+    [SerializeField] private LayerMask layer;
+    private float timeTillFire = 0f;
 
     // Start is called before the first frame update
     void Start()
     {
-        SpawnTimer = 1.5f;
-        Timer = 1.5f;
+        timeTillFire = Timer;
         CellChamber = 0;
         Filled = false;
         StemHealthCell = Resources.Load<GameObject>("Cells/HealthyCell");
@@ -23,6 +26,8 @@ public class StemCellTower : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        Fire(); 
+
         if (Filled)
         {
             CreateHealthlyCells();
@@ -56,30 +61,57 @@ public class StemCellTower : MonoBehaviour
 
     //destroys cancer cells and fills the tower
 
-    private void OnCollisionEnter(Collision collision)
+    private void Fire()
     {
-        if (collision.gameObject.CompareTag("CancerCell"))
+        Collider[] hits = Physics.OverlapSphere(transform.position, range, layer);
+        foreach (Collider hit in hits)
         {
-
-            if (Timer > 0)
+            if (!hit.CompareTag("HealthyCell") &&!Filled)
             {
-                Timer -= Time.deltaTime;
-            }
+                Destroy(hit.gameObject);
+                try
+                {
+                    CellBase cb = hit.GetComponent<CellBase>();
+                    cb.Die();
+                    CellChamber++;
 
-            if (CellChamber != 3 && Timer < 0)
-            {
-                Destroy(collision.gameObject);
-                CellChamber++;
-                Timer = 1.5f;
+                    if (CellChamber == 3)
+                    {
+                        Filled = true;
+                    }
+                }
+                catch
+                {
+                    Debug.Log("Death Error on Cell");
+                }
             }
-
-            if (CellChamber == 3)
-            {
-                Filled = true;
-            }
-
         }
+        timeTillFire = Timer;
     }
+    //private void OnCollisionEnter(Collision collision)
+    //{
+    //    if (collision.gameObject.CompareTag("CancerCell"))
+    //    {
+
+    //        if (Timer > 0)
+    //        {
+    //            Timer -= Time.deltaTime;
+    //        }
+
+    //        if (CellChamber != 3 && Timer < 0)
+    //        {
+    //            Destroy(collision.gameObject);
+    //            CellChamber++;
+    //            Timer = 1.5f;
+    //        }
+
+    //        if (CellChamber == 3)
+    //        {
+    //            Filled = true;
+    //        }
+
+    //    }
+    //}
  
 
 }
