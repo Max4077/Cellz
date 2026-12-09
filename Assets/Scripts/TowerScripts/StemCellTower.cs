@@ -14,6 +14,9 @@ public class StemCellTower : MonoBehaviour
     [SerializeField] private LayerMask layer;
     private float timeTillFire = 0f;
 
+    [SerializeField] private float SFXTimer = 1.5f;
+
+
     // Start is called before the first frame update
     void Start()
     {
@@ -54,7 +57,17 @@ public class StemCellTower : MonoBehaviour
                 GameObject HealthyCell = Instantiate(StemHealthCell, transform.position, Quaternion.identity);
                 CellChamber--;
                 SpawnTimer = 1.5f;
-                
+                if (SFXTimer > 0)
+                {
+                SFXTimer -= Time.deltaTime;
+                SFXManager.PlaySFX(2);
+                }
+               
+                else
+                {
+                    SFXTimer = 1.5f;
+                }
+
             }
 
     }
@@ -68,50 +81,39 @@ public class StemCellTower : MonoBehaviour
         {
             if (!hit.CompareTag("HealthyCell") &&!Filled)
             {
-                Destroy(hit.gameObject);
-                try
+                if (timeTillFire > 0)
                 {
-                    CellBase cb = hit.GetComponent<CellBase>();
-                    cb.Die();
-                    CellChamber++;
-
-                    if (CellChamber == 3)
-                    {
-                        Filled = true;
-                    }
+                    timeTillFire -= Time.deltaTime;
                 }
-                catch
-                {
-                    Debug.Log("Death Error on Cell");
+                else {
+                    Destroy(hit.gameObject);
+                    try
+                    {
+                        CellBase cb = hit.GetComponent<CellBase>();
+                        cb.Die();
+                        if (SFXTimer > 0) {  
+                            SFXTimer -= Time.deltaTime; 
+                        }
+                        else
+                        {
+                            SFXTimer = 1.5f;
+                            SFXManager.PlaySFX(3);
+                        }
+                            CellChamber++;
+
+                        if (CellChamber == 3)
+                        {
+                            Filled = true;
+                        }
+                    }
+                    catch
+                    {
+                        Debug.Log("Death Error on Cell");
+                    }
                 }
             }
         }
         timeTillFire = Timer;
     }
-    //private void OnCollisionEnter(Collision collision)
-    //{
-    //    if (collision.gameObject.CompareTag("CancerCell"))
-    //    {
-
-    //        if (Timer > 0)
-    //        {
-    //            Timer -= Time.deltaTime;
-    //        }
-
-    //        if (CellChamber != 3 && Timer < 0)
-    //        {
-    //            Destroy(collision.gameObject);
-    //            CellChamber++;
-    //            Timer = 1.5f;
-    //        }
-
-    //        if (CellChamber == 3)
-    //        {
-    //            Filled = true;
-    //        }
-
-    //    }
-    //}
- 
 
 }

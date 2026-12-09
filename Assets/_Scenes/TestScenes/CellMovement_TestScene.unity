@@ -255,6 +255,7 @@ MonoBehaviour:
   infoMode: 0
   hoveredObjectText: {fileID: 0}
   currentSelectedImmunoTower: {fileID: 0}
+  SFXTimer: 1.5
   spawner: {fileID: 0}
   chemoTower: {fileID: 0}
   immunoTower: {fileID: 0}
@@ -349,7 +350,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1437456338}
+  - {fileID: 2481295562565728690}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 45, y: 0, z: 0}
 --- !u!114 &169854838
@@ -903,56 +904,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
---- !u!1 &1437456337
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1437456338}
-  - component: {fileID: 1437456339}
-  m_Layer: 0
-  m_Name: AudioManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1437456338
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1437456337}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 169854837}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1437456339
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1437456337}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1859ed15571fb6d43b4ffe98b18927f5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Test:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
 --- !u!1 &1549424377
 GameObject:
   m_ObjectHideFlags: 0
@@ -1034,25 +985,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 225355579}
     - target: {fileID: 497319093584807528, guid: ec6508e735a9bd74d9168f967483dc7d, type: 3}
-      propertyPath: cancerInfoA
-      value: 
-      objectReference: {fileID: 7973720563229948909, guid: 6a9094fbf944d0f48a1e4b0f41ad6686, type: 3}
-    - target: {fileID: 497319093584807528, guid: ec6508e735a9bd74d9168f967483dc7d, type: 3}
-      propertyPath: cancerInfoB
-      value: 
-      objectReference: {fileID: 7973720563229948909, guid: d14b0384ad8ed524c97abb9a6fdc9dd7, type: 3}
-    - target: {fileID: 497319093584807528, guid: ec6508e735a9bd74d9168f967483dc7d, type: 3}
-      propertyPath: cancerInfoC
-      value: 
-      objectReference: {fileID: 7973720563229948909, guid: b6ec47c84b88a86458dff69a6e641445, type: 3}
-    - target: {fileID: 497319093584807528, guid: ec6508e735a9bd74d9168f967483dc7d, type: 3}
       propertyPath: gameManager
       value: 
       objectReference: {fileID: 161856517}
-    - target: {fileID: 497319093584807528, guid: ec6508e735a9bd74d9168f967483dc7d, type: 3}
-      propertyPath: healthyInfo
-      value: 
-      objectReference: {fileID: 7973720563229948909, guid: aa4952ebc55819342bcba8d3b4f4be52, type: 3}
     - target: {fileID: 497319093584807528, guid: ec6508e735a9bd74d9168f967483dc7d, type: 3}
       propertyPath: onlyCancerCells
       value: 1
@@ -1106,6 +1041,56 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ec6508e735a9bd74d9168f967483dc7d, type: 3}
+--- !u!4 &2481295562565728690
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2672232167706023628}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 169854837}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2520975249421258261
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2672232167706023628}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1859ed15571fb6d43b4ffe98b18927f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Test:
+  - {fileID: 4538796467810522090, guid: 861ca1fefc0e4c64b8f6250cfc2a074e, type: 3}
+  - {fileID: 8918503345005143911, guid: defcf8dedb78f724ba9c15eaffdc493e, type: 3}
+  - {fileID: 2803849169730950834, guid: f4cf39b30032689438c918ad6c5b316d, type: 3}
+  - {fileID: 2875586555013375320, guid: 11da0d30d73567648a642a564370f633, type: 3}
+  - {fileID: 7706020441167783165, guid: 7545823a0c7d98c409b19041687e3aad, type: 3}
+--- !u!1 &2672232167706023628
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2481295562565728690}
+  - component: {fileID: 2520975249421258261}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

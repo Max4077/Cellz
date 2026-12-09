@@ -17,6 +17,8 @@ public class ImmunoTower : InfoObject
     public string targetEnemyType = "CancerCellA";
 
     [SerializeField] private GameObject projectilePrefab;
+
+    [SerializeField] private float SFXTimer = 1.5f;
     void Start()
     {
         timeTillFire = fireRate;
@@ -76,6 +78,16 @@ public class ImmunoTower : InfoObject
                     projectile.GetComponent<Projectile>().SetTarget(currentTarget);
                     projectile.GetComponent<Projectile>().SetSpeed(projectileSpeed);
                     timeTillFire = fireRate;
+
+                    if (SFXTimer > 0)
+                    {
+                        SFXTimer -= Time.deltaTime;
+                        SFXManager.PlaySFX(2);
+                    }
+                    else
+                    {
+                        SFXTimer = 1.5f;
+                    }
                 }
             }
         }

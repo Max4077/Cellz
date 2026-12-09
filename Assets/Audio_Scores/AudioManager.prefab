@@ -45,8 +45,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Test:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 4538796467810522090, guid: 861ca1fefc0e4c64b8f6250cfc2a074e, type: 3}
+  - {fileID: 8918503345005143911, guid: defcf8dedb78f724ba9c15eaffdc493e, type: 3}
+  - {fileID: 2803849169730950834, guid: f4cf39b30032689438c918ad6c5b316d, type: 3}
+  - {fileID: 2875586555013375320, guid: 11da0d30d73567648a642a564370f633, type: 3}
+  - {fileID: 7706020441167783165, guid: 7545823a0c7d98c409b19041687e3aad, type: 3}
