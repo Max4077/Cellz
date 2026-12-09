@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class TowerSpawner : MonoBehaviour
@@ -14,6 +15,9 @@ public class TowerSpawner : MonoBehaviour
     public GameObject chemoInfoText;
     public GameObject stemInfoText;
 
+    [Header("Points")]
+    public TextMeshProUGUI pointsTextObject;
+
     [Header("MousePos Object")]
     public Transform mousePosition;
 
@@ -22,6 +26,7 @@ public class TowerSpawner : MonoBehaviour
 
     private void Update()
     {
+        pointsTextObject.text = "Points: " + GameManager.instance.currentPoints;
         if (placeMode)
         {
             RaycastHit hit;
@@ -48,6 +53,9 @@ public class TowerSpawner : MonoBehaviour
 
     public void PreviewTower(GameObject towerModel)
     {
+        if (towerModel.name.Contains("Immuno") && GameManager.instance.currentPoints < 100) return;
+        if (towerModel.name.Contains("Chemo") && GameManager.instance.currentPoints < 50) return;
+        if (towerModel.name.Contains("Stem") && GameManager.instance.currentPoints < 150) return;
         placeMode = true;
         mousePosition.gameObject.SetActive(true);
         towerDisplay = Instantiate(towerModel, mousePosition.position, mousePosition.rotation, mousePosition);
@@ -60,16 +68,19 @@ public class TowerSpawner : MonoBehaviour
         {
             g = Instantiate(immunoTower, targetPosition, Quaternion.identity);
             g.GetComponent<InfoObject>().infoTextObject = immunoInfoText;
+            GameManager.instance.currentPoints -= 100;
         }
         else if (name.Contains("Chemo"))
         {
             g = Instantiate(chemoTower, targetPosition, Quaternion.identity);
             g.GetComponent<InfoObject>().infoTextObject = chemoInfoText;
+            GameManager.instance.currentPoints -= 50;
         }
         else if (name.Contains("Stem"))
         {
             g = Instantiate(stemTower, targetPosition, Quaternion.identity);
             g.GetComponent<InfoObject>().infoTextObject = stemInfoText;
+            GameManager.instance.currentPoints -= 150;
         }
     }
 }

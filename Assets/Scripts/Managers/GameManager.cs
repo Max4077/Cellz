@@ -5,6 +5,7 @@ using TMPro;
 using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -19,6 +20,10 @@ public class GameManager : MonoBehaviour
     public TextMeshProUGUI hoveredObjectText;
 
     public ImmunoTower currentSelectedImmunoTower;
+
+    public GameObject gameOverScreen;
+
+    public int currentPoints;
 
     private void Awake()
     {
@@ -41,10 +46,11 @@ public class GameManager : MonoBehaviour
 
     public void GameOver()
     {
-#if UNITY_EDITOR
-        EditorApplication.isPlaying = false;
-#endif
-        Application.Quit();
+        gameOverScreen.SetActive(true);
+    }
+    public void TryAgain()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     public void ToggleInfoMode()

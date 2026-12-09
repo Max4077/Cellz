@@ -10,7 +10,7 @@ public class CellBase : InfoObject
 
     [SerializeField] protected int healthChangeAmount;
 
-    private RoundManager rm;
+    protected RoundManager rm;
 
     public void SetRoundManager(RoundManager roundManager)
     {
@@ -27,7 +27,7 @@ public class CellBase : InfoObject
         if(gameManager == null) print("gameManager is null for some reason ");
         gameManager.ChangeHealth(healthChangeAmount);
     }
-    public void Die()
+    public virtual void Die()
     {
         rm.EnemyDead();
     }
