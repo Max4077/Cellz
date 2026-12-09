@@ -20,22 +20,6 @@ public class GameManager : MonoBehaviour
 
     public ImmunoTower currentSelectedImmunoTower;
 
-    #region Debug
-    public CellSpawner spawner;
-    public GameObject chemoTower;
-    public GameObject immunoTower;
-
-
-    public void ToggleChemoTower()
-    {
-        chemoTower.SetActive(!chemoTower.activeSelf);
-    }
-    public void ToggleImmunoTower()
-    {
-        immunoTower.SetActive(!immunoTower.activeSelf);
-    }
-    #endregion Debug
-
     private void Awake()
     {
         instance = this;
@@ -43,7 +27,7 @@ public class GameManager : MonoBehaviour
         uiManager = GetComponent<UIManager>();
         currentHealth = maxHealth;
 
-        infoMode = false;
+        infoMode = true;
     }
 
     public void ChangeHealth(int amount)

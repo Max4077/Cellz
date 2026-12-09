@@ -22,7 +22,7 @@ public class InfoObject : MonoBehaviour
     {
         if (GameManager.instance.infoMode)
         {
-            GameManager.instance.ToggleInfoMode();
+            //GameManager.instance.ToggleInfoMode();
             infoTextObject.SetActive(true);
         }
     }
