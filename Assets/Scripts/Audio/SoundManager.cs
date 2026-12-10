@@ -21,6 +21,7 @@ public class SFXManager : MonoBehaviour
 
     public static void PlaySFX(int track)
     {
+        SoundFX[track].enabled = true;
         SoundFX[track].Play();
     }
 }

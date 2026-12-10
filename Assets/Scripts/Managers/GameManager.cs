@@ -24,7 +24,7 @@ public class GameManager : MonoBehaviour
     public GameObject gameOverScreen;
     [SerializeField] private float SFXTimer = 1.5f;
 
-    #region Debug
+    
     public CellSpawner spawner;
     public GameObject chemoTower;
     public GameObject immunoTower;

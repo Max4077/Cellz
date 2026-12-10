@@ -83,16 +83,16 @@ public class StemCellTower : InfoObject
 
                 CellChamber--;
                 SpawnTimer = 1.5f;
-                if (SFXTimer > 0)
-                {
-                SFXTimer -= Time.deltaTime;
-                SFXManager.PlaySFX(2);
-                }
+                //if (SFXTimer > 0)
+                //{
+                //SFXTimer -= Time.deltaTime;
+                //SFXManager.PlaySFX(2);
+                //}
                
-                else
-                {
-                    SFXTimer = 1.5f;
-                }
+                //else
+                //{
+                //    SFXTimer = 1.5f;
+                //}
 
             }
 
