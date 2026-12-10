@@ -8,7 +8,19 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/_Scenes/DemoScenes/MidtermBuildScene.unity
     guid: 9fc0d4010bbf28b4594072e72b8655ab
-  - enabled: 1
+  - enabled: 0
     path: Assets/_Scenes/DemoScenes/FinalBuildScene.unity
     guid: 66cfbbf826f82024a9693ee219f6f0fe
+  - enabled: 1
+    path: Assets/_Scenes/Levels/MainMenu.unity
+    guid: 813089068c9180a4eb262f2f4d776150
+  - enabled: 1
+    path: Assets/_Scenes/Levels/TutorialScene.unity
+    guid: d2685efb3076b7945a40c241ded60f0b
+  - enabled: 1
+    path: Assets/_Scenes/Levels/Level1Scene.unity
+    guid: 069ceafa504d34148ae717a43000f561
+  - enabled: 1
+    path: Assets/_Scenes/Levels/Level2Scene.unity
+    guid: 92368eb438a4af442a0428191e8ec4d5
   m_configObjects: {}
