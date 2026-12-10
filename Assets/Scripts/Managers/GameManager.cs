@@ -22,6 +22,12 @@ public class GameManager : MonoBehaviour
     public ImmunoTower currentSelectedImmunoTower;
 
     public GameObject gameOverScreen;
+    [SerializeField] private float SFXTimer = 1.5f;
+
+    #region Debug
+    public CellSpawner spawner;
+    public GameObject chemoTower;
+    public GameObject immunoTower;
 
     public int currentPoints;
 
@@ -65,5 +71,14 @@ public class GameManager : MonoBehaviour
     public void SetImmunoTarget(string cellType)
     {
         if(currentSelectedImmunoTower != null) currentSelectedImmunoTower.ChangeTargetType(cellType);
+        if (SFXTimer > 0)
+        {
+            SFXManager.PlaySFX(1);
+            SFXTimer -= Time.deltaTime;
+        }
+        else
+        {
+            SFXTimer = 1.5f;
+        }
     }
 }

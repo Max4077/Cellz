@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class StemCellTower : InfoObject
 {
@@ -14,6 +15,7 @@ public class StemCellTower : InfoObject
     [SerializeField] private CinemachineSmoothPath path;
 
     private List<CancerCell> cancerCells = new List<CancerCell>();
+
 
     // Start is called before the first frame update
     void Start()
@@ -59,7 +61,7 @@ public class StemCellTower : InfoObject
             Destroy(cell.gameObject);
             CellChamber++;
             Timer = 1.5f;
-        }
+    }
         if (CellChamber == 3) Filled = true;
     }
 
@@ -81,7 +83,17 @@ public class StemCellTower : InfoObject
 
                 CellChamber--;
                 SpawnTimer = 1.5f;
-                
+                if (SFXTimer > 0)
+                {
+                SFXTimer -= Time.deltaTime;
+                SFXManager.PlaySFX(2);
+                }
+               
+                else
+                {
+                    SFXTimer = 1.5f;
+                }
+
             }
 
     }
@@ -89,9 +101,9 @@ public class StemCellTower : InfoObject
     //destroys cancer cells and fills the tower
 
     private void OnTriggerEnter(Collider col)
-    {
+                    {
         if (col.gameObject.tag.Contains("CancerCell"))
-        {
+                        {
             print("evil cell encountered");
             //if (Timer > 0)
             //{
@@ -115,6 +127,6 @@ public class StemCellTower : InfoObject
 
         }
     }
- 
+
 
 }

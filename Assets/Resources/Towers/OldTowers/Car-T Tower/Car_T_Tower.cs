@@ -146,6 +146,7 @@ public class Car_T_Tower : MonoBehaviour
         {
             if (currentTarget != null)
             {
+                SFXManager.PlaySFX(1);
                 GameObject Ammo = Instantiate(AmmoPrefab, transform.position, Quaternion.identity);
                 Ammo.GetComponent<Projectile>().SetTarget(currentTarget);
                 Ammo.GetComponent<Projectile>().SetSpeed(projectileSpeed);

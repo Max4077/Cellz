@@ -10,6 +10,9 @@ public class ChemoTower : InfoObject
     private float timeTillFire = 0f;
     [SerializeField] private LayerMask layer;
 
+    [SerializeField] private float SFXTimer = 1.5f;
+
+
     // Start is called before the first frame update
     void Start()
     {
@@ -38,6 +41,15 @@ public class ChemoTower : InfoObject
                 {
                     CellBase cb = hit.GetComponent<CellBase>();
                     cb.Die();
+                    if (SFXTimer > 0)
+                    {
+                        SFXTimer -= Time.deltaTime;
+                        SFXManager.PlaySFX(0);
+                    }
+                    else
+                    {
+                        SFXTimer = 1.5f;
+                    }
                 }
                 catch
                 {
