@@ -10,7 +10,7 @@ public class UIManager : MonoBehaviour
 
     public void UpdateHealthText(int newHealth)
     {
-        healthText = "Health: " + newHealth;
+        healthText = "" + newHealth;
         healthTextObject.text = healthText;
     }
 }

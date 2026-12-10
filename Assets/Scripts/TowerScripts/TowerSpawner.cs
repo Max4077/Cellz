@@ -26,7 +26,7 @@ public class TowerSpawner : MonoBehaviour
 
     private void Update()
     {
-        pointsTextObject.text = "Points: " + GameManager.instance.currentPoints;
+        pointsTextObject.text = "" + GameManager.instance.currentPoints;
         if (placeMode)
         {
             RaycastHit hit;
@@ -59,7 +59,11 @@ public class TowerSpawner : MonoBehaviour
         placeMode = true;
         mousePosition.gameObject.SetActive(true);
         towerDisplay = Instantiate(towerModel, mousePosition.position, mousePosition.rotation, mousePosition);
-        towerDisplay.transform.localScale = new Vector3(0.5f, 0.5f, 0.5f);
+        if (!towerModel.name.Contains("Heal")) towerDisplay.transform.localScale = new Vector3(0.5f, 0.5f, 0.5f);
+        else
+        {
+            towerDisplay.transform.eulerAngles = new Vector3(-90f, 0f, 200f);
+        }
     }
     public void PlaceTower(string name, Vector3 targetPosition)
     {
@@ -76,7 +80,7 @@ public class TowerSpawner : MonoBehaviour
             g.GetComponent<InfoObject>().infoTextObject = chemoInfoText;
             GameManager.instance.currentPoints -= 50;
         }
-        else if (name.Contains("Stem"))
+        else if (name.Contains("Heal"))
         {
             g = Instantiate(stemTower, targetPosition, Quaternion.identity);
             g.GetComponent<InfoObject>().infoTextObject = stemInfoText;

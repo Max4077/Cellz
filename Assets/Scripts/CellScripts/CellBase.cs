@@ -29,7 +29,14 @@ public class CellBase : InfoObject
     }
     public virtual void Die()
     {
-        rm.EnemyDead();
+        try
+        {
+            rm.EnemyDead();
+        }
+        catch
+        {
+
+        }
     }
     public void OnTriggerEnter(Collider other)
     {
