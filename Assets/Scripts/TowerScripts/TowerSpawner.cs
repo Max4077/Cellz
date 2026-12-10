@@ -55,7 +55,7 @@ public class TowerSpawner : MonoBehaviour
     {
         if (towerModel.name.Contains("Immuno") && GameManager.instance.currentPoints < 100) return;
         if (towerModel.name.Contains("Chemo") && GameManager.instance.currentPoints < 50) return;
-        if (towerModel.name.Contains("Stem") && GameManager.instance.currentPoints < 150) return;
+        if (towerModel.name.Contains("Heal") && GameManager.instance.currentPoints < 150) return;
         placeMode = true;
         mousePosition.gameObject.SetActive(true);
         towerDisplay = Instantiate(towerModel, mousePosition.position, mousePosition.rotation, mousePosition);

@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2303254732599252763}
   - component: {fileID: 3739175071015184683}
+  - component: {fileID: 2205201000205655746}
   m_Layer: 0
   m_Name: ImmunoTower
   m_TagString: Untagged
@@ -52,6 +53,27 @@ MonoBehaviour:
   currentTarget: {fileID: 0}
   targetEnemyType: CancerCellA
   projectilePrefab: {fileID: 7334794159210815667, guid: 03ffb7cc0aeba14438587f03a2216f86, type: 3}
+--- !u!65 &2205201000205655746
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6116029666983278637}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1.464627, z: 1}
+  m_Center: {x: 0, y: 0.698197, z: 0}
 --- !u!1001 &4819953267654307665
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1439598473773010238}
   - component: {fileID: 8855003418124841687}
   - component: {fileID: 2796838987315868004}
+  - component: {fileID: 4570149263120114513}
   m_Layer: 0
   m_Name: StemTower
   m_TagString: Untagged
@@ -103,6 +104,27 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!65 &4570149263120114513
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6213209563228934812}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1.1813014, z: 1}
+  m_Center: {x: 0, y: 0.6403589, z: 0}
 --- !u!1001 &755776720324923507
 PrefabInstance:
   m_ObjectHideFlags: 0

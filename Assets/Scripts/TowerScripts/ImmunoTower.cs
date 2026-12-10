@@ -20,7 +20,7 @@ public class ImmunoTower : InfoObject
     void Start()
     {
         timeTillFire = fireRate;
-        projectilePrefab = Resources.Load<GameObject>("Towers/Immuno Tower/Immuno Projectile");
+        //projectilePrefab = Resources.Load<GameObject>("Towers/Immuno Tower/Immuno Projectile");
     }
 
     void Update()

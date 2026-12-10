@@ -10,6 +10,7 @@ public class InfoObject : MonoBehaviour
     {
         if (GameManager.instance.infoMode)
         {
+            //print("hovered");
             GameManager.instance.hoveredObjectText.text = hoverText;
             GameManager.instance.hoveredObjectText.gameObject.SetActive(true);
         }
